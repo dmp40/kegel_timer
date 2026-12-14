@@ -11,6 +11,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const resetBtn = document.getElementById('resetBtn');
     const globalSqueezesEl = document.getElementById('globalSqueezes');
     const API_BASE = 'https://petrik.t40.ru/api/kegel';
+    const personalTodayEl = document.getElementById('personalToday');
+    const personalTotalEl = document.getElementById('personalTotal');
+
+
 
     const soundToggle = document.getElementById('soundToggle');
     const vibrateToggle = document.getElementById('vibrateToggle');
@@ -53,6 +57,34 @@ document.addEventListener('DOMContentLoaded', () => {
         updateTogglesUI();
         applyPresetUI(config.presetIndex);
     }
+
+    function getTodayStr() {
+    return new Date().toISOString().split('T')[0]; // формат YYYY-MM-DD
+}
+
+function updatePersonalStats(addCount = 0) {
+    const today = getTodayStr();
+    const saved = JSON.parse(localStorage.getItem('kegelPersonalStats')) || {
+        total: 0,
+        todayCount: 0,
+        lastDate: today
+    };
+
+    // Если наступил новый день — обнуляем дневной счетчик
+    if (saved.lastDate !== today) {
+        saved.todayCount = 0;
+        saved.lastDate = today;
+    }
+
+    if (addCount > 0) {
+        saved.total += addCount;
+        saved.todayCount += addCount;
+        localStorage.setItem('kegelPersonalStats', JSON.stringify(saved));
+    }
+
+    if (personalTodayEl) personalTodayEl.textContent = saved.todayCount.toLocaleString('ru-RU');
+    if (personalTotalEl) personalTotalEl.textContent = saved.total.toLocaleString('ru-RU');
+}
 
     function saveSettings() {
         localStorage.setItem('kegelTimerConfig', JSON.stringify(config));
@@ -270,6 +302,7 @@ document.addEventListener('DOMContentLoaded', () => {
             triggerVibration([150]);
         } else if (state.phase === 'squeeze') {
             addGlobalSqueeze(1); // <-- Отправляем +1 сжатие в базу
+            updatePersonalStats(1);
             state.phase = 'relax';
             state.timeLeft = config.relax;
             playTone('relax');
@@ -365,5 +398,6 @@ document.addEventListener('DOMContentLoaded', () => {
         // Инициализация при загрузке
         loadSettings();
         fetchGlobalSqueezes();
+        updatePersonalStats(0);
 
         });

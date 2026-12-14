@@ -136,9 +136,17 @@
                 <button id="resetBtn" class="btn btn-outline">Сброс</button>
             </div>
                         <!-- Глобальный счетчик -->
-            <div class="global-stats">
-                Всего выполнено сжатий сообществом: <strong id="globalSqueezes">...</strong>
+            <div class="stats-grid">
+            <div class="stat-card">
+                <span class="stat-label">Мои сжатия сегодня / всего</span>
+                <strong class="stat-value"><span id="personalToday">0</span> / <span id="personalTotal">0</span></strong>
             </div>
+    <div class="stat-card">
+        <span class="stat-label">Вклад сообщества</span>
+        <strong class="stat-value" id="globalSqueezes">...</strong>
+    </div>
+</div>
+
 
         </section>
 
