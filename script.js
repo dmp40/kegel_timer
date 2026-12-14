@@ -9,6 +9,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const startBtn = document.getElementById('startBtn');
     const pauseBtn = document.getElementById('pauseBtn');
     const resetBtn = document.getElementById('resetBtn');
+    const globalSqueezesEl = document.getElementById('globalSqueezes');
+    const API_BASE = 'http://127.0.0.1:8015/api/kegel';
 
     const soundToggle = document.getElementById('soundToggle');
     const vibrateToggle = document.getElementById('vibrateToggle');
@@ -18,6 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const customSqueezeInput = document.getElementById('customSqueeze');
     const customRelaxInput = document.getElementById('customRelax');
     const customRepsInput = document.getElementById('customReps');
+   
 
     // Состояние приложения
     let config = {
@@ -54,6 +57,34 @@ document.addEventListener('DOMContentLoaded', () => {
     function saveSettings() {
         localStorage.setItem('kegelTimerConfig', JSON.stringify(config));
     }
+
+        // Работа с глобальным счетчиком в БД
+    async function fetchGlobalSqueezes() {
+        try {
+            const response = await fetch(`${API_BASE}/count`);
+            const data = await response.json();
+            if (data.total_squeezes !== undefined) {
+                globalSqueezesEl.textContent = data.total_squeezes.toLocaleString('ru-RU');
+            }
+        } catch (error) {
+            globalSqueezesEl.textContent = '—';
+        }
+    }
+
+    async function addGlobalSqueeze(count = 1) {
+        try {
+            const response = await fetch(`${API_BASE}/increment?amount=${count}`, {
+                method: 'POST'
+            });
+            const data = await response.json();
+            if (data.total_squeezes !== undefined) {
+                globalSqueezesEl.textContent = data.total_squeezes.toLocaleString('ru-RU');
+            }
+        } catch (error) {
+            console.error('Ошибка обновления счетчика:', error);
+        }
+    }
+
 
     // Web Audio API: генерация мягких звуков без внешних файлов
     function initAudio() {
@@ -238,6 +269,7 @@ document.addEventListener('DOMContentLoaded', () => {
             playTone('squeeze');
             triggerVibration([150]);
         } else if (state.phase === 'squeeze') {
+            addGlobalSqueeze(1); // <-- Отправляем +1 сжатие в базу
             state.phase = 'relax';
             state.timeLeft = config.relax;
             playTone('relax');
@@ -332,4 +364,6 @@ document.addEventListener('DOMContentLoaded', () => {
         resetBtn.addEventListener('click', resetTimer);
         // Инициализация при загрузке
         loadSettings();
+        fetchGlobalSqueezes();
+
         });
