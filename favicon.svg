@@ -1,0 +1,8 @@
+<svg xmlns="http://w3.org" viewBox="0 0 64 64">
+  <!-- Фон со скругленными углами -->
+  <rect width="64" height="64" rx="16" fill="#0ea5e9"/>
+  <!-- Внешнее кольцо (фаза расслабления) -->
+  <circle cx="32" cy="32" r="21" fill="none" stroke="#ffffff" stroke-width="4" opacity="0.4"/>
+  <!-- Внутренний круг (фаза сжатия) -->
+  <circle cx="32" cy="32" r="11" fill="#ffffff"/>
+</svg>
