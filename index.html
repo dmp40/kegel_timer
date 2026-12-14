@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Таймер упражнений Кегеля онлайн — тренажер для женщин и мужчин</title>
+    <meta name="description" content="Бесплатный онлайн-таймер для выполнения упражнений Кегеля без регистрации. Визуальные и звуковые сигналы, вибрация, готовые режимы тренировок и подробная инструкция.">
+    <meta name="keywords" content="упражнения кегеля, таймер кегеля онлайн, тренировка мышц тазового дна, кегель для женщин, кегель для мужчин">
+    <link rel="canonical" href="https://example.com">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Таймер упражнений Кегеля онлайн">
+    <meta property="og:description" content="Удобный браузерный тренажер мышц тазового дна со звуком, вибрацией и пошаговой техникой.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://example.com">
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Микроразметка Schema.org -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Онлайн-таймер упражнений Кегеля",
+          "description": "Интерактивный браузерный таймер для тренировки мышц тазового дна с визуальными и звуковыми подсказками.",
+          "applicationCategory": "HealthApplication",
+          "operatingSystem": "All",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "RUB"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Как понять, какие мышцы нужно напрягать?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Представьте, что вам нужно остановить процесс мочеиспускания или удержать газы. Мышцы, которые при этом сокращаются, и есть мышцы тазового дна. Важно: не делайте это во время реального мочеиспускания регулярно, используйте тест только для понимания."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Как часто нужно выполнять упражнения Кегеля?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Оптимально заниматься 2–3 раза в день. Первые заметные результаты обычно появляются через 4–6 недель регулярных тренировок."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Можно ли выполнять упражнения при беременности?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Да, во многих случаях они полезны для подготовки к родам и восстановления после них, но перед началом тренировок обязательно проконсультируйтесь с вашим лечащим врачом."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+</head>
+<body>
+
+    <header class="header">
+        <div class="container header-content">
+            <div class="logo">Kegel<span>Timer</span></div>
+            <div class="toggles">
+                <button id="soundToggle" class="icon-btn" aria-label="Включить или выключить звук" title="Звук">
+                    🔊
+                </button>
+                <button id="vibrateToggle" class="icon-btn" aria-label="Включить или выключить вибрацию" title="Вибрация">
+                    📳
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Основной блок таймера -->
+        <section class="timer-section" aria-label="Тренажер Кегеля">
+            <h1>Таймер упражнений Кегеля</h1>
+            <p class="subtitle">Тренируйте мышцы тазового дна незаметно, в любом месте и без регистрации</p>
+
+            <!-- Выбор режима -->
+            <div class="presets">
+                <button class="preset-btn active" data-squeeze="3" data-relax="3" data-reps="10">Новичок (3/3)</button>
+                <button class="preset-btn" data-squeeze="5" data-relax="5" data-reps="15">Средний (5/5)</button>
+                <button class="preset-btn" data-squeeze="10" data-relax="10" data-reps="15">Продвинутый (10/10)</button>
+                <button class="preset-btn" data-squeeze="1" data-relax="1" data-reps="20">Пульсация (1/1)</button>
+                <button class="preset-btn" id="customModeBtn" data-mode="custom">Свой режим</button>
+            </div>
+
+            <!-- Панель ручных настроек (скрыта по умолчанию) -->
+            <div id="customSettings" class="custom-settings hidden">
+                <label>
+                    Сжатие (сек):
+                    <input type="number" id="customSqueeze" min="1" max="60" value="4">
+                </label>
+                <label>
+                    Отдых (сек):
+                    <input type="number" id="customRelax" min="1" max="60" value="4">
+                </label>
+                <label>
+                    Повторы:
+                    <input type="number" id="customReps" min="1" max="100" value="12">
+                </label>
+            </div>
+
+            <!-- Визуальный индикатор -->
+            <div class="visualizer-wrapper">
+                <div id="circle" class="circle idle">
+                    <span id="phaseText" class="phase-text">Готовы?</span>
+                    <span id="timeDisplay" class="time-display">00</span>
+                </div>
+            </div>
+
+            <!-- Счетчик прогресса -->
+            <div class="progress-info">
+                <span id="repCounter">Повторение: 0 из 10</span>
+                <div class="progress-bar-bg">
+                    <div id="progressBar" class="progress-bar-fill"></div>
+                </div>
+            </div>
+
+            <!-- Кнопки управления -->
+            <div class="controls">
+                <button id="startBtn" class="btn btn-primary">Старт</button>
+                <button id="pauseBtn" class="btn btn-secondary" disabled>Пауза</button>
+                <button id="resetBtn" class="btn btn-outline">Сброс</button>
+            </div>
+        </section>
+
+        <!-- Информационный SEO-блок -->
+        <article class="content-section">
+            <h2>Что такое упражнения Кегеля и зачем они нужны?</h2>
+            <p>Упражнения Кегеля — это комплекс тренировок для укрепления мышц тазового дна, разработанный гинекологом Арнольдом Кегелем. Эти мышцы поддерживают органы малого таза (мочевой пузырь, кишечник, матку).</p>
+            <p>Регулярные занятия одинаково полезны <strong>как для женщин, так и для мужчин</strong>: они помогают предотвратить недержание мочи, улучшают кровообращение в малом тазу, способствуют восстановлению после родов и повышают качество интимной жизни.</p>
+
+            <h2>Пошаговая техника выполнения</h2>
+            <ol class="steps-list">
+                <li><strong>Найдите нужные мышцы:</strong> представьте, что пытаетесь остановить поток мочи. Мышцы, которые напрягаются внутри таза — это целевая группа.</li>
+                <li><strong>Займите удобное положение:</strong> новичкам проще всего заниматься лежа на спине с согнутыми в коленях ногами. Позже можно тренироваться сидя или стоя.</li>
+                <li><strong>Соблюдайте технику:</strong> на фазе «Сжать» плавно подтяните мышцы вверх и внутрь. На фазе «Расслабить» полностью отпустите напряжение.</li>
+                <li><strong>Контролируйте тело:</strong> не задерживайте дыхание (дышите ровно), не напрягайте пресс, ягодицы и внутреннюю поверхность бедер.</li>
+            </ol>
+
+            <div class="disclaimer">
+                <strong>Важно:</strong> Упражнения не должны вызывать боль или дискомфорт. При наличии воспалительных процессов, опущении органов или в ранний послеоперационный период проконсультируйтесь с врачом перед началом тренировок.
+            </div>
+
+            <h2>Часто задаваемые вопросы (FAQ)</h2>
+            <div class="faq-list">
+                <details>
+                    <summary>Как понять, что я напрягаю правильные мышцы?</summary>
+                    <p>При правильном сокращении вы почувствуете легкое подтягивание внутри таза. При этом живот остается мягким, ягодицы не сжимаются, а бедра полностью расслаблены.</p>
+                </details>
+                <details>
+                    <summary>Как часто нужно заниматься?</summary>
+                    <p>Оптимальный график — 2–3 подхода в день. Не перегружайте мышцы: как и любые другие, они нуждаются в восстановлении. Первые результаты обычно заметны через 4–6 недель.</p>
+                </details>
+                <details>
+                    <summary>Можно ли делать упражнения во время мочеиспускания?</summary>
+                    <p>Нет. Останавливать струю мочи можно только один раз в качестве теста, чтобы найти мышцы. Регулярная практика в туалете может привести к неполному опорожнению мочевого пузыря и инфекциям.</p>
+                </details>
+            </div>
+        </article>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 KegelTimer. Все настройки сохраняются локально в вашем браузере.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
