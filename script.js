@@ -10,7 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const pauseBtn = document.getElementById('pauseBtn');
     const resetBtn = document.getElementById('resetBtn');
     const globalSqueezesEl = document.getElementById('globalSqueezes');
-    const API_BASE = 'https://petrik.t40/api/kegel';
+    const API_BASE = 'https://petrik.t40.ru/api/kegel';
 
     const soundToggle = document.getElementById('soundToggle');
     const vibrateToggle = document.getElementById('vibrateToggle');
