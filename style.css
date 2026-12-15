@@ -88,6 +88,10 @@ body {
     cursor: pointer;
     transition: opacity 0.2s, transform 0.1s;
     line-height: 1;
+     /* Выравнивание иконок по центру */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .icon-btn.muted {
