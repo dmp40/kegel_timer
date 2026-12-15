@@ -4,6 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Таймер упражнений Кегеля онлайн — тренажер для женщин и мужчин</title>
+
+    <!-- Настройки PWA -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0ea5e9">
+    <link rel="apple-touch-icon" href="icon-192.png">
+
     <meta name="description" content="Бесплатный онлайн-таймер для выполнения упражнений Кегеля без регистрации. Визуальные и звуковые сигналы, вибрация, готовые режимы тренировок и подробная инструкция.">
     <meta name="keywords" content="упражнения кегеля, таймер кегеля онлайн, тренировка мышц тазового дна, кегель для женщин, кегель для мужчин">
     <link rel="canonical" href="https://kegel.t40.ru/">
@@ -196,5 +202,14 @@
     </footer>
 
     <script src="script.js"></script>
+
+     <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .catch(err => console.log('Ошибка SW:', err));
+            });
+        }
+    </script>
 </body>
 </html>

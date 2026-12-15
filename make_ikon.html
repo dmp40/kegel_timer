@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Генератор иконок KegelTimer</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: #f1f5f9;
+            gap: 20px;
+        }
+        canvas {
+            border-radius: 36px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            width: 192px;
+            height: 192px;
+        }
+        .buttons {
+            display: flex;
+            gap: 12px;
+        }
+        button {
+            background: #0ea5e9;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #0284c7;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="iconCanvas" width="512" height="512"></canvas>
+
+    <div class="buttons">
+        <button onclick="downloadIcon(192)">Скачать icon-192.png</button>
+        <button onclick="downloadIcon(512)">Скачать icon-512.png</button>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('iconCanvas');
+        const ctx = canvas.getContext('2d');
+
+        // 1. Фон (квадрат без скругления, телефон сам скруглит углы)
+        ctx.fillStyle = '#0ea5e9';
+        ctx.fillRect(0, 0, 512, 512);
+
+        // 2. Внешнее полупрозрачное кольцо (как у вашего таймера)
+        ctx.beginPath();
+        ctx.arc(256, 256, 175, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.2)';
+        ctx.fill();
+
+        // 3. Внутренний белый круг
+        ctx.beginPath();
+        ctx.arc(256, 256, 135, 0, Math.PI * 2);
+        ctx.fillStyle = '#ffffff';
+        ctx.fill();
+
+        // 4. Буква "K" в центре
+        ctx.fillStyle = '#0ea5e9';
+        ctx.font = 'bold 150px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('K', 256, 266);
+
+        // Функция скачивания в нужном размере
+        function downloadIcon(size) {
+            const tempCanvas = document.createElement('canvas');
+            tempCanvas.width = size;
+            tempCanvas.height = size;
+            const tempCtx = tempCanvas.getContext('2d');
+            tempCtx.drawImage(canvas, 0, 0, size, size);
+
+            const link = document.createElement('a');
+            link.download = `icon-${size}.png`;
+            link.href = tempCanvas.toDataURL('image/png');
+            link.click();
+        }
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+-
