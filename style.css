@@ -457,8 +457,18 @@ h1 {
     }
 
     .icon-btn {
-        padding: 7px 9px; /* Делаем кнопки чуть компактнее */
-        font-size: 1.1rem;
+        width: 38px;       /* Фиксируем аккуратный квадратный размер */
+        height: 38px;
+        padding: 0;        /* Убираем лишние внутренние отступы */
+        font-size: 1.05rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .icon-btn svg {
+        width: 18px;
+        height: 18px;
     }
 
     .timer-section {
