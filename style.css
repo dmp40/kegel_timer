@@ -444,11 +444,21 @@ h1 {
     }
 
     .header {
-        padding: 14px 0;
+        padding: 12px 0;
     }
 
     .logo {
-        font-size: 1.3rem;
+        font-size: 1.2rem;
+        flex-shrink: 1; /* Разрешаем логотипу немного ужиматься при нехватке места */
+    }
+    .toggles {
+        gap: 6px;       /* Уменьшаем расстояние между кнопками с 10px до 6px */
+        flex-shrink: 0; /* Запрещаем кнопкам уезжать за экран */
+    }
+
+    .icon-btn {
+        padding: 7px 9px; /* Делаем кнопки чуть компактнее */
+        font-size: 1.1rem;
     }
 
     .timer-section {
