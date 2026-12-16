@@ -155,17 +155,40 @@
                 <button id="pauseBtn" class="btn btn-secondary" disabled>Пауза</button>
                 <button id="resetBtn" class="btn btn-outline">Сброс</button>
             </div>
-                        <!-- Глобальный счетчик -->
+                        
+                        <!-- Блок статистики -->
             <div class="stats-grid">
-            <div class="stat-card">
-                <span class="stat-label">Мои сжатия сегодня / всего</span>
-                <strong class="stat-value"><span id="personalToday">0</span> / <span id="personalTotal">0</span></strong>
+                <div class="stat-card">
+                    <span class="stat-label">Мои сжатия (сегодня / всего)</span>
+                    <strong class="stat-value"><span id="personalToday">0</span> / <span id="personalTotal">0</span></strong>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Сообщество (сегодня / месяц / всего)</span>
+                    <strong class="stat-value">
+                        <span id="communityToday">0</span> / <span id="communityMonth">0</span> / <span id="globalSqueezes">...</span>
+                    </strong>
+                </div>
             </div>
-    <div class="stat-card">
-        <span class="stat-label">Вклад сообщества</span>
-        <strong class="stat-value" id="globalSqueezes">...</strong>
-    </div>
-</div>
+
+            <!-- Детальная история по дням и месяцам -->
+            <details class="history-details">
+                <summary>📊 Статистика сообщества по дням и месяцам</summary>
+                <div class="history-grid">
+                    <div class="history-col">
+                        <h3>Последние 7 дней</h3>
+                        <ul id="dailyHistoryList" class="history-list">
+                            <li>Загрузка...</li>
+                        </ul>
+                    </div>
+                    <div class="history-col">
+                        <h3>По месяцам</h3>
+                        <ul id="monthlyHistoryList" class="history-list">
+                            <li>Загрузка...</li>
+                        </ul>
+                    </div>
+                </div>
+            </details>
+
 
 
         </section>
@@ -244,5 +267,7 @@ async function shareApp() {
     }
 }
 </script>
+<script src="script.js?v=3"></script> 
+<link rel="stylesheet" href="style.css?v=3">
 </body>
 </html>

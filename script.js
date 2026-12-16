@@ -9,10 +9,22 @@ document.addEventListener('DOMContentLoaded', () => {
     const startBtn = document.getElementById('startBtn');
     const pauseBtn = document.getElementById('pauseBtn');
     const resetBtn = document.getElementById('resetBtn');
-    const globalSqueezesEl = document.getElementById('globalSqueezes');
-    const API_BASE = 'https://petrik.t40.ru/api/kegel';
+    
+
+     // Элементы статистики
     const personalTodayEl = document.getElementById('personalToday');
     const personalTotalEl = document.getElementById('personalTotal');
+    const communityTodayEl = document.getElementById('communityToday');
+    const communityMonthEl = document.getElementById('communityMonth');
+    const globalSqueezesEl = document.getElementById('globalSqueezes');
+    const dailyHistoryList = document.getElementById('dailyHistoryList');
+    const monthlyHistoryList = document.getElementById('monthlyHistoryList');
+
+
+
+
+    const API_BASE = 'https://petrik.t40.ru/api/kegel';
+    
 
 
 
@@ -58,65 +70,91 @@ document.addEventListener('DOMContentLoaded', () => {
         applyPresetUI(config.presetIndex);
     }
 
+     // 1. Личная статистика в localStorage
     function getTodayStr() {
-    return new Date().toISOString().split('T')[0]; // формат YYYY-MM-DD
-}
-
-function updatePersonalStats(addCount = 0) {
-    const today = getTodayStr();
-    const saved = JSON.parse(localStorage.getItem('kegelPersonalStats')) || {
-        total: 0,
-        todayCount: 0,
-        lastDate: today
-    };
-
-    // Если наступил новый день — обнуляем дневной счетчик
-    if (saved.lastDate !== today) {
-        saved.todayCount = 0;
-        saved.lastDate = today;
+        return new Date().toISOString().split('T')[0];
     }
 
-    if (addCount > 0) {
-        saved.total += addCount;
-        saved.todayCount += addCount;
-        localStorage.setItem('kegelPersonalStats', JSON.stringify(saved));
+    function updatePersonalStats(addCount = 0) {
+        const today = getTodayStr();
+        const saved = JSON.parse(localStorage.getItem('kegelPersonalStats')) || {
+            total: 0,
+            todayCount: 0,
+            lastDate: today
+        };
+
+        if (saved.lastDate !== today) {
+            saved.todayCount = 0;
+            saved.lastDate = today;
+        }
+
+        if (addCount > 0) {
+            saved.total += addCount;
+            saved.todayCount += addCount;
+            localStorage.setItem('kegelPersonalStats', JSON.stringify(saved));
+        }
+
+        if (personalTodayEl) personalTodayEl.textContent = saved.todayCount.toLocaleString('ru-RU');
+        if (personalTotalEl) personalTotalEl.textContent = saved.total.toLocaleString('ru-RU');
     }
 
-    if (personalTodayEl) personalTodayEl.textContent = saved.todayCount.toLocaleString('ru-RU');
-    if (personalTotalEl) personalTotalEl.textContent = saved.total.toLocaleString('ru-RU');
-}
-
-    function saveSettings() {
-        localStorage.setItem('kegelTimerConfig', JSON.stringify(config));
-    }
-
-        // Работа с глобальным счетчиком в БД
-    async function fetchGlobalSqueezes() {
+    // 2. Загрузка подробной статистики сообщества с сервера
+    async function fetchDetailedStats() {
         try {
-            const response = await fetch(`${API_BASE}/count`);
+            const response = await fetch(`${API_BASE}/stats`);
             const data = await response.json();
-            if (data.total_squeezes !== undefined) {
-                globalSqueezesEl.textContent = data.total_squeezes.toLocaleString('ru-RU');
+
+            if (globalSqueezesEl && data.total !== undefined) {
+                globalSqueezesEl.textContent = data.total.toLocaleString('ru-RU');
+            }
+            if (communityTodayEl && data.today !== undefined) {
+                communityTodayEl.textContent = data.today.toLocaleString('ru-RU');
+            }
+            if (communityMonthEl && data.current_month !== undefined) {
+                communityMonthEl.textContent = data.current_month.toLocaleString('ru-RU');
+            }
+
+            // Отрисовка списка по дням
+            if (dailyHistoryList && Array.isArray(data.last_days)) {
+                if (data.last_days.length === 0) {
+                    dailyHistoryList.innerHTML = '<li>Пока нет данных</li>';
+                } else {
+                    dailyHistoryList.innerHTML = data.last_days.map(item => {
+                        const formattedDate = item.date.split('-').reverse().join('.');
+                        return `<li><span>${formattedDate}</span><strong>${item.squeezes.toLocaleString('ru-RU')}</strong></li>`;
+                    }).join('');
+                }
+            }
+
+            // Отрисовка списка по месяцам
+            if (monthlyHistoryList && Array.isArray(data.by_months)) {
+                if (data.by_months.length === 0) {
+                    monthlyHistoryList.innerHTML = '<li>Пока нет данных</li>';
+                } else {
+                    monthlyHistoryList.innerHTML = data.by_months.map(item => {
+                        return `<li><span>${item.month}</span><strong>${item.squeezes.toLocaleString('ru-RU')}</strong></li>`;
+                    }).join('');
+                }
             }
         } catch (error) {
-            globalSqueezesEl.textContent = '—';
+            if (globalSqueezesEl) globalSqueezesEl.textContent = '—';
         }
     }
 
+    // 3. Отправка +1 сжатия на сервер и обновление цифр
     async function addGlobalSqueeze(count = 1) {
         try {
             const response = await fetch(`${API_BASE}/increment?amount=${count}`, {
                 method: 'POST'
             });
-            const data = await response.json();
-            if (data.total_squeezes !== undefined) {
-                globalSqueezesEl.textContent = data.total_squeezes.toLocaleString('ru-RU');
+            if (response.ok) {
+                // После успешной записи сразу подтягиваем свежие цифры за день/месяц/всего
+                fetchDetailedStats();
             }
         } catch (error) {
             console.error('Ошибка обновления счетчика:', error);
         }
     }
-
 
     // Web Audio API: генерация мягких звуков без внешних файлов
     function initAudio() {
