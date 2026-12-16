@@ -21,7 +21,7 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://kegel.t40.ru/">
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=4">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
 
 
@@ -235,39 +235,33 @@
         </div>
     </footer>
 
-    <script src="script.js"></script>
+    <script src="script.js?v=4"></script>
 
-     <script>
+    <script>
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
                 navigator.serviceWorker.register('./sw.js')
                     .catch(err => console.log('Ошибка SW:', err));
             });
         }
-    </script>
 
-    <script>
-async function shareApp() {
-    const shareData = {
-        title: 'KegelTimer',
-        text: 'Удобный таймер для упражнений Кегеля:',
-        url: window.location.origin + window.location.pathname
-    };
+        async function shareApp() {
+            const shareData = {
+                title: 'KegelTimer',
+                text: 'Удобный таймер для упражнений Кегеля:',
+                url: window.location.origin + window.location.pathname
+            };
 
-    if (navigator.share) {
-        try {
-            await navigator.share(shareData);
-        } catch (err) {
-            // Пользователь закрыл окно выбора мессенджера — ничего не делаем
+            if (navigator.share) {
+                try {
+                    await navigator.share(shareData);
+                } catch (err) {}
+            } else {
+                navigator.clipboard.writeText(shareData.url);
+                alert('Ссылка скопирована! Теперь её можно вставить в мессенджер.');
+            }
         }
-    } else {
-        // Запасной вариант для компьютеров, где нет системного меню «Поделиться»
-        navigator.clipboard.writeText(shareData.url);
-        alert('Ссылка скопирована! Теперь её можно вставить в мессенджер.');
-    }
-}
-</script>
-<script src="script.js?v=3"></script> 
-<link rel="stylesheet" href="style.css?v=3">
+    </script>
 </body>
 </html>
+    
