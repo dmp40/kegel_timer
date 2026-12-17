@@ -435,7 +435,7 @@ document.addEventListener('DOMContentLoaded', () => {
         resetBtn.addEventListener('click', resetTimer);
         // Инициализация при загрузке
         loadSettings();
-        fetchGlobalSqueezes();
+        fetchDetailedStats();
         updatePersonalStats(0);
 
         });
